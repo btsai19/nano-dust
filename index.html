@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奈米塵</title>
+<meta name="description" content="會飛的粉末，需要什麼就聚成什麼，用完就散開。概念產品，並非真實商品。">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Chiron+Hei+HK:wght@400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#top" data-go="0"><b data-cfg="brand.zh"></b><span data-cfg="brand.en"></span></a>
+  <nav aria-label="變形">
+    <button class="key small" data-go="7.75"><i>耳機</i></button>
+    <button class="key small" data-go="10.4"><i>相機</i></button>
+    <button class="key small" data-go="14.5"><i>雨傘</i></button>
+    <button class="key small" data-go="18.5"><i>手機</i></button>
+    <button class="key small" data-go="21"><i>眼鏡</i></button>
+    <button class="key small" data-go="26.9"><i>自己選</i></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="panel hero" data-panel="hero">
+    <h1>
+      <span class="giant"><span data-gl="hero" data-ink=".74" data-z="-1.1">一</span><span data-gl="hero" data-ink=".74" data-z="-1.1">塵</span></span><span class="comma">，</span>
+      <span class="line" data-gl="heroLine" data-ink=".07" data-z=".9">就是所有東西。</span>
+    </h1>
+    <div class="side" data-copy="hero">
+      <p>奈米塵，會飛的粉末。需要什麼，就聚成什麼。用完散開，等下一次。</p>
+      <button class="key" data-go="4.4"><i>靠近看一顆</i></button>
+    </div>
+  </section>
+
+  <section class="panel cloud" data-panel="cloud">
+    <h2><span class="line" data-gl="cloud" data-ink=".07" data-z="0">平時是粉末。</span><span class="line" data-gl="cloud" data-ink=".07" data-z="0">用的時候才有形狀。</span></h2>
+    <div class="side" data-copy="cloud">
+      <p>一份 <span data-cfg="spec.volume"></span>，大約 <span data-cfg="spec.count"></span>。</p>
+    </div>
+  </section>
+
+  <section class="panel shape" data-panel="grain">
+    <h2 class="giant" aria-label="一顆"><span data-gl="grain" data-ink=".74" data-z="-9">一</span><span data-gl="grain" data-ink=".74" data-z="-9">顆</span></h2>
+    <p class="note left" data-copy="grain"><strong>每顆 <span data-cfg="spec.grain"></span>，都是一台機器。</strong></p>
+    <p class="note right" data-copy="grain">它會伸出接點，扣住旁邊那一顆。扣在一起，就是形狀。鬆開，又是粉末。</p>
+  </section>
+
+  <section class="panel shape" data-panel="headphones">
+    <h2 class="giant" aria-label="耳機"><span data-gl="ear" data-ink=".74" data-z="-1.3">耳</span><span data-gl="ear" data-ink=".74" data-z="-1.3">機</span></h2>
+    <p class="note left" data-copy="headphones"><strong><span data-cfg="spec.time"></span>，聚成耳機。</strong></p>
+    <p class="note right" data-copy="headphones">聲音不從喇叭出來。整個表面的粒子一起振動，你聽到的就是它。</p>
+  </section>
+
+  <section class="panel one" data-panel="one">
+    <h2><span class="line" data-gl="one" data-ink=".07" data-z=".75">一次只能變一樣。</span></h2>
+    <div class="side" data-copy="one"><p>耳機要先散掉，才有相機。不管變成什麼，都是同一份 <span data-cfg="spec.mass"></span>。</p></div>
+  </section>
+
+  <section class="panel shape" data-panel="camera">
+    <h2 class="giant" aria-label="相機"><span data-gl="camera" data-ink=".74" data-z="-1.3">相</span><span data-gl="camera" data-ink=".74" data-z="-1.3">機</span></h2>
+    <p class="note left" data-copy="camera"><strong>要拍照，就有相機。</strong></p>
+    <p class="note right" data-copy="camera">光圈也是粒子排的。收小，按下快門。</p>
+  </section>
+
+  <section class="panel shape" data-panel="umbrella">
+    <h2 class="giant" aria-label="雨傘"><span data-gl="rain" data-ink=".74" data-z="-1.5">雨</span><span data-gl="rain" data-ink=".74" data-z="-1.5">傘</span></h2>
+    <p class="note left" data-copy="umbrella"><strong>下雨了，就有傘。</strong></p>
+    <p class="note right" data-copy="umbrella">水珠碰到傘面就彈開。傘骨折了，散掉再聚一次。雨停了，就散開。</p>
+  </section>
+
+  <section class="panel shape" data-panel="phone">
+    <h2 class="giant" aria-label="手機"><span data-gl="phone" data-ink=".74" data-z="-1.5">手</span><span data-gl="phone" data-ink=".74" data-z="-1.5">機</span></h2>
+    <p class="note left" data-copy="phone"><strong>要找人，就有手機。</strong></p>
+    <p class="note right" data-copy="phone">畫面不是平的，每一格都摸得到。</p>
+  </section>
+
+  <section class="panel shape" data-panel="glasses">
+    <h2 class="giant" aria-label="眼鏡，也是墨鏡"><span data-gl="eye" data-ink=".74" data-z="-1.9">眼</span><span data-gl="sun" data-ink=".74" data-z="-1.9">墨</span><span data-gl="mirror" data-ink=".74" data-z="-1.9">鏡</span></h2>
+    <p class="note left" data-copy="glasses"><strong>看不清楚，就有眼鏡。</strong></p>
+    <p class="note right" data-copy="glasses">太陽出來，鏡片自己變深，就是墨鏡。不用換一副。</p>
+  </section>
+
+  <section class="panel hero end" data-panel="end">
+    <h2>
+      <span class="giant" aria-hidden="true"><span data-gl="end" data-ink=".74" data-z="-1.1">一</span><span data-gl="end" data-ink=".74" data-z="-1.1">塵</span></span>
+      <span class="line" data-gl="endLine" data-ink=".07" data-z=".9">用完，又是一團塵。</span>
+    </h2>
+    <div class="side" data-copy="end">
+      <p>散開，聚攏，就是原來那一份。</p>
+    </div>
+  </section>
+
+  <section class="panel pick" data-panel="pick">
+    <div class="picker" data-copy="pick">
+      <h2>現在要用什麼？</h2>
+      <div class="row">
+        <button class="key" type="button" data-pick="umbrella"><i>雨傘</i></button>
+        <button class="key" type="button" data-pick="phone"><i>手機</i></button>
+        <button class="key" type="button" data-pick="headphones"><i>耳機</i></button>
+        <button class="key" type="button" data-pick="camera"><i>相機</i></button>
+        <button class="key" type="button" data-pick="glasses"><i>眼鏡</i></button>
+        <button class="key" type="button" data-pick="sunglasses"><i>墨鏡</i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel spec" data-panel="spec">
+    <div class="sheet" data-copy="spec">
+      <h2>一份奈米塵</h2>
+      <dl>
+        <div><dt>容量</dt><dd data-cfg="spec.volume"></dd></div>
+        <div><dt>重量</dt><dd data-cfg="spec.mass"></dd></div>
+        <div><dt>一顆的大小</dt><dd data-cfg="spec.grain"></dd></div>
+        <div><dt>顆數</dt><dd>約 <span data-cfg="spec.count"></span></dd></div>
+        <div><dt>成形</dt><dd>約 <span data-cfg="spec.time"></span></dd></div>
+      </dl>
+      <ul>
+        <li>一次只能變一樣。</li>
+        <li>總重量永遠是 <span data-cfg="spec.mass"></span>。</li>
+        <li>不能變成食物。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="flash" aria-hidden="true"></div>
+<div id="track" aria-hidden="true"></div>
+
+<footer>
+  <p><b data-cfg="brand.zh"></b> <span data-cfg="brand.en"></span></p>
+  <p>概念產品，並非真實商品。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+:root {
+  --ink: #121212;
+  --mid: #5c5c5c;
+  --paper: #fdfdfd;
+  --edge: clamp(20px, 3.6vw, 60px);
+  --sans: "Archivo", "Chiron Hei HK", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: #ececec; color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.75 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2 { font-weight: 800; line-height: 1.12; }
+#gl { display: none; }
+
+/* ---------- 頂列 ---------- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--edge); pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.brand { display: flex; align-items: baseline; gap: 8px; color: inherit; text-decoration: none; }
+.brand b { font-weight: 900; font-size: 25px; line-height: 1; }
+.brand span { font-weight: 700; font-stretch: 125%; font-size: 15px; letter-spacing: .02em; }
+nav { display: flex; gap: 10px; }
+
+/* ---------- 按鍵：有厚度，按下去會陷進底座，墨色從手指的位置漫開 ---------- */
+.key { --d: 6px; position: relative; border: 0; padding: 0 0 var(--d); background: #a9a9a9; border-radius: 14px; font: 700 17px/1 var(--sans); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 10px 18px -8px rgb(0 0 0 / .35); transition: box-shadow .16s; }
+.key i { position: relative; display: block; overflow: hidden; isolation: isolate; font-style: normal; padding: 18px 30px; border-radius: 14px; background: linear-gradient(#fff, #ededed); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), inset 0 2px 0 #fff; transition: transform .22s cubic-bezier(.2, 1.6, .4, 1), color .25s; }
+.key i::before { content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%); width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .5s cubic-bezier(.3, 0, .1, 1); }
+.key:hover i { transform: translateY(1.5px); }
+.key:active i, .key.on i { transform: translateY(var(--d)); transition-duration: .06s, .25s; color: #fff; }
+.key:active, .key.on { box-shadow: 0 2px 4px -1px rgb(0 0 0 / .4); }
+.key:active i::before, .key.on i::before { transform: scale(60); }
+.key.small { --d: 4px; font-size: 15px; border-radius: 11px; }
+.key.small i { padding: 11px 17px; border-radius: 11px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+footer { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 34px var(--edge); background: var(--paper); font-size: 15px; }
+
+/* ---------- 有 WebGL：文字釘在畫面上，大字由 3D 場景畫 ---------- */
+.gl #gl { display: block; position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; opacity: 0; transition: opacity .7s; }
+.gl.ready #gl { opacity: 1; }
+.gl #track { height: 2600vh; }
+.flash { position: fixed; inset: 0; z-index: 3; background: #fff; opacity: 0; pointer-events: none; }
+.gl .panel { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.gl [data-gl] { color: transparent; }
+.gl [data-copy] { opacity: 0; }
+.gl .panel button { pointer-events: auto; }
+.gl.ready .giant, .giant { user-select: none; }
+
+.giant { font-weight: 900; }
+.gl .giant { position: absolute; inset: 0; font-size: min(31vw, 66vh); line-height: 1; }
+.gl .giant span { position: absolute; top: calc(47% - .5em); }
+.gl .giant span:not(:last-child) { left: 6.5vw; }
+.gl .giant span:last-child { right: 6.5vw; }
+.gl .comma { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.line { display: block; width: max-content; }
+.gl .hero .line { position: absolute; left: var(--edge); bottom: calc(var(--edge) - .1em); font-size: clamp(34px, 5.3vw, 92px); letter-spacing: -.02em; }
+p { text-wrap: pretty; }
+.side { max-width: 21em; }
+.gl .side { position: absolute; right: var(--edge); bottom: var(--edge); }
+.gl .hero .side p { margin-bottom: 20px; }
+.gl .cloud h2, .gl .one h2 { position: absolute; left: var(--edge); top: 50%; transform: translateY(-50%); font-size: clamp(38px, 8.6vw, 150px); letter-spacing: -.03em; line-height: 1.16; }
+.gl .one h2 { left: 50%; transform: translate(-50%, -50%); font-size: clamp(36px, 10.4vw, 190px); }
+.note strong { font-size: clamp(26px, 2.7vw, 44px); font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.gl .note { position: absolute; bottom: var(--edge); }
+.gl .note.left { left: var(--edge); }
+.gl .note.right { right: var(--edge); max-width: 19em; }
+
+/* 換你選 */
+.picker h2 { font-size: clamp(26px, 2.7vw, 44px); letter-spacing: -.01em; margin-bottom: 18px; }
+.picker .row { display: flex; gap: 12px; justify-content: center; }
+.gl .picker { position: absolute; left: 50%; bottom: var(--edge); translate: -50% 0; width: max-content; max-width: calc(100% - 2 * var(--edge)); text-align: center; }
+
+/* 規格 */
+.sheet h2 { font-size: clamp(32px, 3.6vw, 60px); letter-spacing: -.02em; margin-bottom: 22px; }
+.sheet dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 11px 0; border-top: 1px solid rgb(0 0 0 / .16); }
+.sheet dd { margin: 0; font-weight: 800; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.2; }
+.sheet ul { list-style: none; padding: 16px 0 0; border-top: 2px solid var(--ink); }
+.gl .sheet { position: absolute; right: calc(var(--edge) + 2vw); top: 50%; translate: 0 -50%; width: min(40vw, 560px); }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .bar { padding: 16px 14px; }
+  .bar .brand span { display: none; }
+  nav { gap: 7px; }
+  .key.small { font-size: 14px; }
+  .gl .giant { font-size: 42vw; }
+  .gl .giant span { top: 15%; }
+  .gl .giant span:not(:last-child) { left: 4vw; }
+  .gl .giant span:last-child { right: 4vw; }
+  .gl .hero .line { bottom: 208px; font-size: 11.6vw; }
+  .gl .side, .gl .note.right { left: var(--edge); right: var(--edge); max-width: none; }
+  .gl .end .line { bottom: 128px; font-size: 9.6vw; }
+  .gl .cloud h2 { font-size: 10vw; }
+  .gl .one h2 { font-size: 11.4vw; }
+  .gl .note.left { bottom: 116px; }
+  nav { gap: 5px; }
+  .key.small i { padding: 11px 8px; }
+  .gl .picker { width: calc(100% - 2 * var(--edge)); }
+  .picker .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .picker .key i { padding: 16px 0; }
+  .gl .sheet { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: 26px; translate: none; }
+  .sheet h2 { margin-bottom: 12px; } .sheet dl > div { padding: 6px 0; } .sheet ul { padding-top: 10px; }
+}
+
+/* ---------- 沒有 WebGL：一般文件 ---------- */
+html:not(.gl) main { padding: 120px var(--edge) 40px; }
+html:not(.gl) .panel { max-width: 900px; padding: 48px 0; }
+html:not(.gl) h1, html:not(.gl) h2 { font-size: clamp(36px, 7vw, 84px); margin-bottom: 20px; }
+html:not(.gl) .note strong { font-size: 24px; }
+html:not(.gl) [data-go] { display: none; }
+html:not(.gl) .brand { display: flex; }
+html:not(.gl) .end .giant, html:not(.gl) .pick, html:not(.gl) [data-gl="sun"] { display: none; }
+
+/* 檢查用 ?bare */
+.bare .panel, .bare .bar { visibility: hidden; }
