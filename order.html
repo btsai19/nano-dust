@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="order">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預購奈米塵</title>
+<meta name="description" content="選份量，選顏色。概念產品，並非真實商品，不會真的下單或收費。">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Chiron+Hei+HK:wght@400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+<script>if (!/[?&]nogl/.test(location.search)) document.documentElement.classList.add('gl'); // 先定好版面，畫面載入後才不會跳</script>
+<script type="module" src="order.js"></script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="index.html"><b data-cfg="brand.zh"></b><span data-cfg="brand.en"></span></a>
+  <nav><a class="key small" href="index.html"><i>回到介紹</i></a></nav>
+</header>
+
+<main>
+  <div class="form" id="choose">
+    <h1>預購奈米塵</h1>
+    <fieldset class="choice">
+      <legend>份量</legend>
+      <div class="row">
+        <button class="key" type="button" data-portion="half"><i>半份</i></button>
+        <button class="key" type="button" data-portion="one"><i>一份</i></button>
+        <button class="key" type="button" data-portion="two"><i>兩份</i></button>
+      </div>
+      <p data-out="note" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="choice">
+      <legend>顏色</legend>
+      <div class="row">
+        <button class="key" type="button" data-finish="black"><i><span class="swatch" style="--c:#1c1c1c"></span>黑</i></button>
+        <button class="key" type="button" data-finish="grey"><i><span class="swatch" style="--c:#7d7d7d"></span>灰</i></button>
+        <button class="key" type="button" data-finish="white"><i><span class="swatch" style="--c:#e6e6e6"></span>白</i></button>
+      </div>
+    </fieldset>
+    <dl class="bill">
+      <div><dt>容量</dt><dd data-out="volume"></dd></div>
+      <div><dt>重量</dt><dd data-out="mass"></dd></div>
+      <div><dt>顆數</dt><dd>約 <span data-out="count"></span></dd></div>
+      <div><dt>價格</dt><dd>還沒定</dd></div>
+      <div><dt>出貨</dt><dd>大約兩百年後</dd></div>
+    </dl>
+    <button class="key wide" type="button" id="buy"><i>預購</i></button>
+    <p class="small-print">概念產品，按了不會真的下單，也不會收費。</p>
+  </div>
+
+  <div class="form done" id="done" hidden>
+    <h1 tabindex="-1">還買不到。</h1>
+    <p>奈米塵是概念產品，現在沒有人做得出來。這裡沒有下單，沒有收費，你選的東西也沒有傳出去。</p>
+    <dl class="bill">
+      <div><dt>你選的份量</dt><dd data-out="name"></dd></div>
+      <div><dt>你選的顏色</dt><dd data-out="finish"></dd></div>
+      <div><dt>出貨</dt><dd>大約兩百年後</dd></div>
+    </dl>
+    <div class="row">
+      <button class="key" type="button" id="again"><i>重選</i></button>
+      <a class="key" href="index.html"><i>回到介紹</i></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><b data-cfg="brand.zh"></b> <span data-cfg="brand.en"></span></p>
+  <p>概念產品，並非真實商品。</p>
+</footer>
+</body>
+</html>

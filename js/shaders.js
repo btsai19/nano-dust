@@ -31,6 +31,12 @@ float studio(vec3 n, vec3 v, float tone){
   }
   return tone*(.2+.62*diff+.42*hemi) + (.1+tone*.55)*(.75*box+.45*strip) + rim*(.08+.16*tone);
 }
+// 塵的顏色：-1 黑、0 灰、1 白。玻璃不變色
+uniform float uFinish;
+float finish(float l, float tone){
+  if(tone<.045) return l;
+  return uFinish<0. ? mix(l,.02+l*.4,-uFinish) : mix(l,.62+l*.42,uFinish);
+}
 `;
 
 // 物件自己的動作：粒子和霧面實體共用同一份
@@ -121,7 +127,7 @@ uniform sampler2D uPosA,uNrmA,uPosB,uNrmB;
 uniform mat4 uMA,uMB;
 uniform int uKA,uKB,uBack;
 uniform float uT,uTime,uOpen,uWave,uSize,uPx,uLoose,uIntro,uPullK;
-uniform vec3 uPull;
+uniform vec3 uPull, uShift; uniform float uShrink;   // 預購頁：整團縮小、移到旁邊
 in vec4 aRnd; in float aId;
 const vec3 ORBC = vec3(0.,${f(ORB.y)},0.);
 
@@ -225,6 +231,7 @@ void solve(out vec3 p, out vec3 n, out float tone, out float formed, out float s
   iw = mix(uKA==0?.22:uKA<2?1.:fract(na.w)*4., uKB==0?.22:uKB<2?1.:fract(nb.w)*4., e);
   tone = mix(a.w,b.w,e);
   sz = mix(sa,sb,e)*mix(.72+.75*aRnd.w*aRnd.w, .62, formed*.9);
+  p = ORBC+(p-ORBC)*(1.-uShrink)+uShift;
 }
 `;
 
@@ -259,7 +266,7 @@ void main(){
   vec3 v = normalize(cameraPosition-p);
   float nv = dot(n,v);
   if(nv<0.) n = -n;
-  vL = studio(n, v, tone);
+  vL = finish(studio(n, v, tone), tone);
   vL += (aRnd.z-.5)*mix(.16,.11,formed);
   vL *= mix(1., .86, clamp(fly,0.,1.));
   vF = formed;
@@ -375,7 +382,7 @@ void main(){
   }
   vec3 v = normalize(cameraPosition-vP), n = normalize(vN);
   if(dot(n,v)<0.) n=-n;
-  float l = studio(n,v,vTone) + (hash13(floor(vO*230.))-.5)*(vTone<.045?0.:.05);
+  float l = finish(studio(n,v,vTone),vTone) + (hash13(floor(vO*230.))-.5)*(vTone<.045?0.:.05);
   if(abs(vPart-1030.)<.5){ float st=abs(vO.x)*.8+vO.y; l += .2*smoothstep(.33,.36,st)*(1.-smoothstep(.52,.55,st))*(.5+vO.y); }   // 墨鏡上的斜反光
   o = vec4(vec3(clamp(l,.04,.93)),1.);
 }`;

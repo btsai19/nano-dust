@@ -555,7 +555,7 @@ async function start() {
   let glide = null;
   const stop = () => { if (glide) { glide.kill(); glide = null; } document.querySelectorAll('.key.on[data-go]').forEach((b) => b.classList.remove('on')); };
   ['wheel', 'touchstart', 'keydown'].forEach((n) => addEventListener(n, (ev) => { if (n !== 'keydown' || /Arrow|Page|Home|End| /.test(ev.key)) if (glide) stop(); }, { passive: true }));
-  document.querySelectorAll('[data-go], [data-pick]').forEach((b) => {
+  document.querySelectorAll('[data-go], .key').forEach((b) => {
     b.addEventListener('pointerdown', (ev) => {
       const r = b.getBoundingClientRect();
       b.style.setProperty('--x', `${ev.clientX - r.left}px`); b.style.setProperty('--y', `${ev.clientY - r.top}px`);
